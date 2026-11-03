@@ -135,27 +135,27 @@ const ROADMAP: { title: string; when: string; state: "done" | "now" | "next"; te
   },
   {
     title: "Open beta",
-    when: "Now",
-    state: "now",
-    text: "Performers, hosts and fans are testing the app. Payments run in test mode while we find and fix what breaks.",
+    when: "October 2026",
+    state: "done",
+    text: "Performers, hosts and fans got early access while we found and fixed what broke.",
   },
   {
     title: "Real payments",
-    when: "October",
-    state: "next",
-    text: "Switching from test mode to live payments, so performers get paid for real.",
+    when: "October 23",
+    state: "done",
+    text: "Live payments are on. A real ticket sold, got checked in at the door, paid out to the host and refunded cleanly.",
   },
   {
     title: "App Store & Google Play review",
-    when: "Late October",
-    state: "next",
-    text: "Submitting Sequins to Apple and Google.",
+    when: "Now",
+    state: "now",
+    text: "Submitted to Apple and Google on October 23. We're waiting on their approval.",
   },
   {
     title: "Public launch",
-    when: "Target: November",
+    when: "As soon as we're approved",
     state: "next",
-    text: "Free to download for everyone, starting in Portland and growing from there.",
+    text: "Free to download in the US and Canada, starting in Portland and growing from there.",
   },
 ];
 
@@ -177,7 +177,7 @@ export default function SequinsPage() {
         {/* Badge */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00B3A4]/30 bg-[#00B3A4]/10 px-4 py-1.5 text-[#00B3A4] text-sm font-medium">
           <span>✦</span>
-          <span>Beta open now · iPhone &amp; Android</span>
+          <span>In App Store review · Launching soon</span>
         </div>
 
         {/* Headline */}
@@ -297,12 +297,12 @@ export default function SequinsPage() {
           Where we are
         </p>
         <h2 className="text-center text-3xl sm:text-4xl font-bold mb-4 leading-tight">
-          The beta is open.
+          Almost live.
           <br />
           <span className="text-white/50 font-normal">Here&apos;s the road to launch.</span>
         </h2>
         <p className="text-center text-white/50 text-base leading-relaxed max-w-xl mx-auto mb-12">
-          Sequins is being built in the open, with the people who&apos;ll use it. Every fix in the next few weeks comes from what beta testers tell us.
+          Sequins is built in the open, with the people who&apos;ll use it. The app is finished and waiting on Apple and Google. Once they approve it, it&apos;s free for everyone.
         </p>
 
         <ol className="relative border-l border-white/10 ml-3 sm:ml-6 space-y-8">
@@ -395,13 +395,13 @@ export default function SequinsPage() {
         </div>
 
         <p className="text-[#00B3A4] text-sm font-semibold uppercase tracking-widest mb-4">
-          Beta open now
+          Founding spots open until Nov 15
         </p>
         <h2 className="text-4xl sm:text-5xl font-bold mb-4">
           Be first through the door.
         </h2>
         <p className="text-white/50 text-lg mb-10 max-w-md mx-auto">
-          Sign up and test Sequins before anyone else. On iPhone you&apos;ll get the app right away; on Android we&apos;ll add you within a day.
+          Sign up now and you&apos;re in before we open to everyone. Performers and hosts who join by November 15 become founding members. On iPhone you&apos;ll get the app right away; on Android we&apos;ll add you within a day.
         </p>
 
         <BetaSignupForm />
