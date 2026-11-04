@@ -10,7 +10,7 @@ import { SEQUINS_BETA } from "@/data/sequinsBeta";
 export const metadata: Metadata = {
   title: "Sequins Beta — Tester Guide",
   description:
-    "Everything you need to test the Sequins beta: getting the app, test payment info, what to try as a Fan, Talent or Host, and the Beta Tester Terms.",
+    "Everything you need to get into Sequins early: getting the app, what to try as a Fan, Talent or Host, and the Beta Tester Terms.",
 };
 
 const TEAL = "#00B3A4";
@@ -24,12 +24,6 @@ function Section({ id, eyebrow, title, children }: { id?: string; eyebrow: strin
       <h2 className="text-white font-bold text-2xl mb-5 leading-snug">{title}</h2>
       <div className="text-white/60 text-[15px] leading-relaxed space-y-4">{children}</div>
     </section>
-  );
-}
-
-function Code({ children }: { children: React.ReactNode }) {
-  return (
-    <code className="rounded-md bg-white/10 px-1.5 py-0.5 font-mono text-[13px] text-white whitespace-nowrap">{children}</code>
   );
 }
 
@@ -90,48 +84,34 @@ export default function SequinsBetaGuidePage() {
             </p>
           </Section>
 
-          {/* Test mode */}
-          <Section eyebrow="Good to know" title="Everything is in test mode">
+          {/* Where things stand */}
+          <Section eyebrow="Good to know" title="Sequins is in App Store review">
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-white">No real money moves.</strong>{" "}Tickets, tips and payouts all run in Stripe&apos;s test mode.
-                Never enter a real card, bank account or ID number. Use the test info below.
+                <strong className="text-white">The finished app is with Apple and Google now.</strong>{" "}As soon as they approve it, Sequins is free for
+                everyone in the US and Canada, and we&apos;ll email you the store link.
               </li>
               <li>
-                <strong className="text-white">Most events are demo listings</strong>{" "}based on real shows, so there&apos;s something to browse.
-                Tickets you buy in the beta won&apos;t get you in the door. Check with the venue for the real thing.
+                <strong className="text-white">Payments are live, not test mode.</strong>{" "}Buying tickets, tipping and payouts open up in the App Store
+                and Google Play version. Until then, please don&apos;t enter a card or bank details in the beta app.
               </li>
-              <li>Your test account and data may be reset before launch.</li>
+              <li>
+                <strong className="text-white">What to do in the beta now:</strong>{" "}set up your profile, follow performers, post your shows and look around.
+                Your account carries over when the store version comes out.
+              </li>
+              <li>
+                <strong className="text-white">Some shows are listed from venues&apos; public calendars</strong>{" "}until the venue claims them.
+                Check with the venue for the latest details.
+              </li>
+              <li>
+                <strong className="text-white">Founding members:</strong>{" "}performers who add a profile with a real photo, and hosts who post a real upcoming
+                show, by November 15 get founding-member perks.
+              </li>
             </ul>
           </Section>
 
-          {/* Test info */}
-          <Section eyebrow="Copy and paste" title="Test info">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-black/20 p-5">
-                <p className="text-white font-semibold mb-2">Paying for tickets or tips</p>
-                <p className="text-sm">
-                  Card <Code>4242 4242 4242 4242</Code>, any future date, any 3-digit CVC, any ZIP.
-                </p>
-                <p className="text-sm mt-2">
-                  Want to see a declined payment? Use <Code>4000 0000 0000 0002</Code>.
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-black/20 p-5">
-                <p className="text-white font-semibold mb-2">Payout setup (Host &amp; Talent)</p>
-                <ul className="text-sm space-y-1">
-                  <li>Phone <Code>000 000 0000</Code>, code <Code>000000</Code></li>
-                  <li>Date of birth <Code>01/01/1901</Code></li>
-                  <li>SSN <Code>000-00-0000</Code>{" "}(last 4: <Code>0000</Code>)</li>
-                  <li>Address line 1 <Code>address_full_match</Code>, any real city, state and ZIP</li>
-                  <li>Routing <Code>110000000</Code>, account <Code>000123456789</Code></li>
-                </ul>
-              </div>
-            </div>
-          </Section>
-
           {/* Tracks */}
-          <Section eyebrow="Step 2" title="Pick a track and try to break it">
+          <Section eyebrow="Step 2" title="Pick a track and look around">
             <p>
               When you sign up, Sequins asks who you are. Start with the track that fits you, then switch roles in your Profile and try another.
             </p>
@@ -143,10 +123,9 @@ export default function SequinsBetaGuidePage() {
                 steps={[
                   "Browse Discover: scroll, search, filter by city and date.",
                   "Open an event. Do the lineup and host info look right?",
-                  "Follow a performer and send a tip with the test card.",
-                  "Reserve a free ticket, and buy a paid one (paid tickets work on Avant Drag and Tuck's Roller Disco in Portland).",
-                  "Open your ticket in Tickets, turn on airplane mode, and check the QR code still shows.",
-                  "Try requesting a refund.",
+                  "Follow the performers you love so their shows show up for you.",
+                  "Reserve a free ticket, then open it in Tickets and check the QR code shows.",
+                  "Save the shows you want to go to. Paid tickets and tips open in the store version.",
                 ]}
               />
               <Track
@@ -155,10 +134,9 @@ export default function SequinsBetaGuidePage() {
                 color="#FB923C"
                 steps={[
                   "Create your performer profile, upload a photo, then edit it.",
-                  "Set up payouts in Profile → Payout Setup, using the test info above.",
                   "Check your Bookings tab. If a host adds you to a lineup, it shows up here.",
                   "Post a listing or commission offer in the Marketplace.",
-                  "Check Your Rankings and try Promote.",
+                  "Payout setup opens with the store version, so you can get paid for tips and gigs.",
                 ]}
               />
               <Track
@@ -166,18 +144,17 @@ export default function SequinsBetaGuidePage() {
                 name="Host: posting and running events"
                 color="#A78BFA"
                 steps={[
-                  "Set up payouts in Profile → Payout Setup, using the test info above.",
-                  "Create an event in Organize: artwork, date and time, ticket price, refund policy.",
-                  "Try a recurring event, and a second event in the same month (you should see the free-plan limit).",
+                  "Post your real upcoming shows in Organize: artwork, date and time, ticket price, refund policy.",
+                  "Set up a weekly or monthly show to repeat on its own.",
                   "Build a lineup: invite talent as Performer, MC or DJ.",
                   "Try door check-in by scanning a friend's ticket from your phone.",
-                  "Poke at Refunds, Promote, Your Rankings and Subscription.",
+                  "Payout setup and ticket sales open with the store version.",
                 ]}
               />
             </div>
             <p>
               <strong className="text-white">Everyone:</strong>{" "}tap every button, back out halfway through, type strange things into fields,
-              lose signal mid-checkout.
+              and tell us anything that feels off.
             </p>
           </Section>
 
@@ -220,12 +197,13 @@ export default function SequinsBetaGuidePage() {
                 Your account, tickets, profile and other data may be reset or deleted before public launch. The beta is provided &ldquo;as is,&rdquo; without warranties of any kind.
               </li>
               <li>
-                <strong className="text-white">Payments are test-only.</strong>{" "}Every payment, tip, payout and ticket in the beta runs in Stripe&apos;s test mode.
-                No real money moves, and tickets bought in the app won&apos;t get you into any real event. Never enter a real card, bank account or ID number.
+                <strong className="text-white">Payments.</strong>{" "}Sequins uses live payments. Ticket sales, tips and payouts open in the App Store and Google Play
+                versions of the app. Don&apos;t enter card or bank details in a beta build; if a payment ever goes through in one, it&apos;s real and follows our{" "}
+                <A href="/terms">Terms of Service</A>.
               </li>
               <li>
-                <strong className="text-white">Events are demo listings.</strong>{" "}Most events in the beta are demo listings based on real shows. They aren&apos;t official postings.
-                Check with the venue or host for real details.
+                <strong className="text-white">Listed shows.</strong>{" "}Some shows are listed from venues&apos; public calendars until the venue or host claims them.
+                They aren&apos;t official postings until claimed. Check with the venue or host for real details.
               </li>
               <li>
                 <strong className="text-white">Share away.</strong>{" "}You&apos;re welcome to post about Sequins, share screenshots and tell people about the beta.
