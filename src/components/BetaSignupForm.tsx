@@ -28,7 +28,15 @@ function Step({ n, children }: { n: number; children: React.ReactNode }) {
   );
 }
 
-function SuccessIOS({ firstName }: { firstName: string }) {
+function Success({ firstName, device, role }: { firstName: string; device: Device; role: BetaRole | "" }) {
+  const storeUrl = device === "iOS" ? SEQUINS_BETA.appStoreUrl : SEQUINS_BETA.playStoreUrl;
+  const storeName = device === "iOS" ? "App Store" : "Google Play";
+  const perk =
+    role === "Talent"
+      ? `Make your performer profile with a real photo by ${SEQUINS_BETA.foundingDeadline} and you're featured at the top of the app through December 31.`
+      : role === "Host"
+      ? `Post a real upcoming show by ${SEQUINS_BETA.foundingDeadline} and you get the host plan free for a full year.`
+      : "Find a show this week, follow the queens you love and tip them right from your seat.";
   return (
     <div className="rounded-2xl border border-[#00B3A4]/30 bg-[#00B3A4]/5 p-8 sm:p-10 text-center max-w-md mx-auto">
       <div className="text-4xl mb-4">✦</div>
@@ -36,52 +44,21 @@ function SuccessIOS({ firstName }: { firstName: string }) {
         You&apos;re in{firstName ? `, ${firstName}` : ""}!
       </h3>
       <p className="text-white/50 text-sm leading-relaxed mb-6">
-        Get Sequins on your iPhone right now. It takes about a minute.
+        Sequins is live. Get it free on {storeName}.
       </p>
       <ol className="grid gap-3 mb-7">
-        <Step n={1}>
-          Get Apple&apos;s free{" "}
-          <a href={SEQUINS_BETA.testflightAppUrl} className="text-[#00B3A4] underline underline-offset-2">
-            TestFlight app
-          </a>{" "}
-          if you don&apos;t have it.
-        </Step>
-        <Step n={2}>Tap the button below, then tap Accept and Install.</Step>
-        <Step n={3}>Open Sequins, sign up, and pick your role.</Step>
+        <Step n={1}>Tap the button below and install Sequins.</Step>
+        <Step n={2}>Sign up with this same email and pick your role.</Step>
+        <Step n={3}>{perk}</Step>
       </ol>
       <a
-        href={SEQUINS_BETA.testflightUrl}
+        href={storeUrl}
         className="inline-block w-full py-3.5 rounded-full bg-[#00B3A4] text-black font-bold text-sm hover:opacity-90 transition"
       >
-        Get the Sequins beta →
+        Get Sequins on {storeName} →
       </a>
       <p className="mt-5 text-white/40 text-xs leading-relaxed">
-        We also emailed you this link, plus the tester guide with test card info.{" "}
-        <a href={SEQUINS_BETA.guidePath} className="underline underline-offset-2 hover:text-white/70">
-          Open the tester guide
-        </a>
-      </p>
-    </div>
-  );
-}
-
-function SuccessAndroid({ firstName }: { firstName: string }) {
-  return (
-    <div className="rounded-2xl border border-[#00B3A4]/30 bg-[#00B3A4]/5 p-8 sm:p-10 text-center max-w-md mx-auto">
-      <div className="text-4xl mb-4">✦</div>
-      <h3 className="text-white font-bold text-2xl mb-2">
-        You&apos;re in{firstName ? `, ${firstName}` : ""}!
-      </h3>
-      <p className="text-white/60 text-sm leading-relaxed mb-4">
-        Google only lets in beta testers we add by hand, so we&apos;ll add your Google account within a day
-        and email you the moment you can install.
-      </p>
-      <p className="text-white/40 text-xs leading-relaxed">
-        In the meantime, the{" "}
-        <a href={SEQUINS_BETA.guidePath} className="underline underline-offset-2 hover:text-white/70">
-          tester guide
-        </a>{" "}
-        shows what to try first.
+        We also emailed you the link. Questions? Just reply to that email.
       </p>
     </div>
   );
@@ -93,11 +70,10 @@ export default function BetaSignupForm() {
   const [location, setLocation] = useState("");
   const [device, setDevice] = useState<Device | "">("");
   const [role, setRole] = useState<BetaRole | "">("");
-  const [googleEmail, setGoogleEmail] = useState("");
   const [agreed, setAgreed] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [touched, setTouched] = useState(false);
-  const [done, setDone] = useState<{ device: Device; firstName: string } | null>(null);
+  const [done, setDone] = useState<{ device: Device; firstName: string; role: BetaRole | "" } | null>(null);
 
   const errors = {
     name: name.trim().length < 2 ? "Please enter your name." : "",
@@ -105,11 +81,7 @@ export default function BetaSignupForm() {
     location: location.trim().length < 2 ? "Please enter your city." : "",
     device: device === "" ? "Please pick your phone type." : "",
     role: role === "" ? "Please pick one." : "",
-    googleEmail:
-      device === "Android" && googleEmail.trim() !== "" && !EMAIL_RE.test(googleEmail.trim())
-        ? "Please enter a valid Google account email."
-        : "",
-    agreed: !agreed ? "Please agree to the Beta Tester Terms." : "",
+    agreed: !agreed ? "Please agree to the Terms and Privacy Policy." : "",
   };
 
   const isValid = Object.values(errors).every((e) => e === "");
@@ -130,13 +102,12 @@ export default function BetaSignupForm() {
           location: location.trim(),
           device,
           role,
-          googleEmail: device === "Android" ? (googleEmail.trim() || email.trim()) : "",
           agreedToTerms: agreed,
         }),
       });
 
       if (res.ok) {
-        setDone({ device, firstName: name.trim().split(/\s+/)[0] ?? "" });
+        setDone({ device, firstName: name.trim().split(/\s+/)[0] ?? "", role });
         setStatus("success");
       } else {
         setStatus("error");
@@ -147,11 +118,7 @@ export default function BetaSignupForm() {
   }
 
   if (status === "success" && done) {
-    return done.device === "iOS" ? (
-      <SuccessIOS firstName={done.firstName} />
-    ) : (
-      <SuccessAndroid firstName={done.firstName} />
-    );
+    return <Success firstName={done.firstName} device={done.device} role={done.role} />;
   }
 
   return (
@@ -262,26 +229,6 @@ export default function BetaSignupForm() {
         {touched && errors.device && <FieldError msg={errors.device} />}
       </div>
 
-      {/* Google account (Android only) */}
-      {device === "Android" && (
-        <div className="grid gap-1.5">
-          <label className={labelClass} htmlFor="beta-google-email">
-            Google account on your phone
-          </label>
-          <input
-            id="beta-google-email"
-            type="email"
-            inputMode="email"
-            className={inputClass(touched && !!errors.googleEmail)}
-            placeholder="Only if it's different from the email above"
-            value={googleEmail}
-            onChange={(e) => setGoogleEmail(e.target.value)}
-          />
-          <p className="text-white/35 text-xs">Google Play invites testers by the Gmail/Google account signed in to the phone.</p>
-          {touched && errors.googleEmail && <FieldError msg={errors.googleEmail} />}
-        </div>
-      )}
-
       {/* Terms */}
       <label className="flex items-start gap-3 cursor-pointer mt-1">
         <input
@@ -292,15 +239,14 @@ export default function BetaSignupForm() {
         />
         <span className={`text-sm leading-relaxed ${touched && errors.agreed ? "text-red-400" : "text-white/60"}`}>
           I agree to the{" "}
-          <a
-            href={SEQUINS_BETA.termsPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#00B3A4] underline underline-offset-2"
-          >
-            Beta Tester Terms
+          <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#00B3A4] underline underline-offset-2">
+            Terms
+          </a>{" "}
+          and{" "}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#00B3A4] underline underline-offset-2">
+            Privacy Policy
           </a>
-          . Short version: it&apos;s a beta, payments are test-only, and sharing is welcome.
+          , and to emails from Sequins about my founding spot.
         </span>
       </label>
 
@@ -320,7 +266,7 @@ export default function BetaSignupForm() {
         disabled={status === "sending"}
         className="mt-2 w-full py-3.5 rounded-full bg-[#00B3A4] text-black font-bold text-sm hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        {status === "sending" ? "Signing you up…" : "Join the beta →"}
+        {status === "sending" ? "Claiming your spot…" : "Claim my founding profile →"}
       </button>
     </form>
   );

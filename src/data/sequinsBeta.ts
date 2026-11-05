@@ -5,6 +5,11 @@
 export const SITE = "https://www.thebradleyproject.com";
 
 export const SEQUINS_BETA = {
+  /** Live store listings (released Nov 4, 2026, US + Canada). */
+  appStoreUrl: "https://apps.apple.com/app/id6790875708",
+  playStoreUrl: "https://play.google.com/store/apps/details?id=com.thebradleyproject.sequins",
+  /** Founding-member deadline shown on the site and in emails. */
+  foundingDeadline: "November 15",
   /** Public TestFlight link (group "Beta Cohort 1", open to anyone). */
   testflightUrl: "https://testflight.apple.com/join/vcjB7QNV",
   /** Apple's free TestFlight app, needed before the link works. */

@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid device." }, { status: 400 });
     }
     if (!agreedToTerms) {
-      return NextResponse.json({ error: "Please agree to the Beta Tester Terms." }, { status: 400 });
+      return NextResponse.json({ error: "Please agree to the Terms and Privacy Policy." }, { status: 400 });
     }
     const safeRole = (BETA_ROLES as readonly string[]).includes(role) ? role : "Not given";
     const playEmail = device === "Android" ? (EMAIL_RE.test(googleEmail) ? googleEmail : email) : "";
@@ -49,37 +49,35 @@ export async function POST(req: NextRequest) {
     const l = escapeHtml(location);
     const d = escapeHtml(device);
     const r = escapeHtml(safeRole);
-    const g = escapeHtml(playEmail);
 
     const action =
-      device === "Android"
-        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Action needed:</strong> add <strong>${g}</strong> to Play Console &rarr; Internal testing &rarr; Testers (&ldquo;Sequins internal team&rdquo;), then email them the opt-in link: ${SEQUINS_BETA.playOptInUrl}</p>`
-        : `<p style="color:#888;font-size:13px;">iPhone: they got the TestFlight link on screen and in their welcome email. Nothing to do.</p>`;
+      safeRole === "Talent" || safeRole === "Host"
+        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Founding check:</strong> once they sign up in the app with this email, confirm their ${safeRole === "Host" ? "first real show (then add the free Pro year)" : "profile has a real photo (then feature them through 12/31)"}. Deadline ${SEQUINS_BETA.foundingDeadline}, first 25.</p>`
+        : `<p style="color:#888;font-size:13px;">They got the ${device === "iOS" ? "App Store" : "Google Play"} link on screen and in their welcome email. Nothing to do.</p>`;
 
     // 1) Notify Bradley. If this fails, the signup is lost — so it fails the request.
     await transporter.sendMail({
-      from: `"Sequins Beta" <${user}>`,
+      from: `"Sequins Founding" <${user}>`,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `[Sequins Beta] ${device === "Android" ? "ADD TO PLAY: " : ""}${name.slice(0, 80)} (${device}, ${safeRole})`,
+      subject: `[Sequins Founding] ${safeRole === "Talent" || safeRole === "Host" ? "CHECK PERK: " : ""}${name.slice(0, 80)} (${device}, ${safeRole})`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; color: #1a1a2e;">
-          <h2 style="color: #00B3A4; margin-bottom: 4px;">New Sequins Beta Signup ✦</h2>
+          <h2 style="color: #00B3A4; margin-bottom: 4px;">New Sequins Founding Signup ✦</h2>
           <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
           <p><strong>Name:</strong> ${n}</p>
           <p><strong>Email:</strong> <a href="mailto:${e}">${e}</a></p>
           <p><strong>City:</strong> ${l}</p>
           <p><strong>Role:</strong> ${r}</p>
           <p><strong>Phone:</strong> ${d}</p>
-          ${device === "Android" ? `<p><strong>Google account for Play:</strong> ${g}</p>` : ""}
-          <p><strong>Agreed to Beta Tester Terms:</strong> Yes</p>
+          <p><strong>Agreed to Terms + Privacy:</strong> Yes</p>
           <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
           ${action}
         </div>
       `,
     });
 
-    // 2) Welcome the tester (with the TestFlight link for iPhone).
+    // 2) Welcome email with the App Store / Google Play link.
     //    A failure here is logged but doesn't fail the signup — Bradley already has their info.
     let introSent = false;
     try {
@@ -110,7 +108,7 @@ export async function POST(req: NextRequest) {
       deviceType: device,
       role: safeRole,
       googleEmail: playEmail,
-      betaLinkSent: device === "iOS" && introSent,
+      betaLinkSent: introSent,
       agreedToTerms,
     });
 

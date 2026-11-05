@@ -1,7 +1,6 @@
 // src/emails/betaWelcome.ts
-// Welcome email sent right after someone joins the Sequins beta.
-// iPhone testers get the TestFlight link straight away; Android testers are
-// told we're adding their Google account (Play Internal testing is invite-only).
+// Welcome email sent right after someone claims a founding spot on /sequins.
+// Links straight to the App Store or Google Play based on the phone they picked.
 // Styled to match /sequins: near-black base, teal accent, Inter, ✦ motif.
 // Email clients ignore most CSS, so everything is inline + table-based.
 // Images must be absolute https URLs (Gmail strips base64) and use www —
@@ -10,8 +9,6 @@
 import { SEQUINS_BETA, SITE } from "@/data/sequinsBeta";
 
 const PAGE = `${SITE}/sequins`;
-const GUIDE = `${SITE}${SEQUINS_BETA.guidePath}`;
-const TERMS = `${SITE}${SEQUINS_BETA.termsPath}`;
 
 const C = {
   bg: "#0A0B0E",
@@ -96,48 +93,38 @@ export function betaWelcomeEmail(name: string, device: BetaDevice | string = "iO
   const first = escapeHtml(firstName(name));
   const greeting = first ? `You&rsquo;re in, ${first}.` : "You&rsquo;re in.";
 
-  const subject = isAndroid
-    ? "You're in ✦ We're adding you to the Sequins Android beta"
-    : "You're in ✦ Your Sequins beta invite";
+  const storeUrl = isAndroid ? SEQUINS_BETA.playStoreUrl : SEQUINS_BETA.appStoreUrl;
+  const storeName = isAndroid ? "Google Play" : "the App Store";
 
-  const preheader = isAndroid
-    ? "We&rsquo;re adding your Google account now. Here&rsquo;s what to try once you&rsquo;re in."
-    : "Tap to install Sequins through TestFlight. Here&rsquo;s everything you need to start testing.";
+  const subject = "You're in ✦ Sequins is live. Here's your link";
 
-  const intro = isAndroid
-    ? "Thanks for joining Sequins early. The finished app is in Google Play and App Store review right now. Until it&rsquo;s approved, Google only lets in testers we add by hand, so we&rsquo;re adding your Google account now. Within a day you&rsquo;ll get a second email with the install link."
-    : "Thanks for joining Sequins early. The finished app is in App Store review right now, and you can get in today through Apple&rsquo;s TestFlight. It takes about a minute to install.";
+  const preheader = `Sequins is free on ${storeName}. Claim your founding spot by ${SEQUINS_BETA.foundingDeadline}.`;
 
-  const getTheApp = isAndroid
-    ? card(`
-      ${eyebrow("Getting the app on Android")}
-      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:10px;">Your invite is on its way</div>
-      <p style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;color:${C.body};">
-        Once we&rsquo;ve added you, open the link we send on your phone while signed in to the same Google account, tap &ldquo;Accept invite,&rdquo; then install from the Play Store. It may show up as &ldquo;com.thebradleyproject.sequins (unreviewed)&rdquo; for now. That&rsquo;s normal.
-      </p>`)
-    : card(`
+  const intro = "Thanks for joining Sequins. We&rsquo;re live on the App Store and Google Play, free in the US and Canada. Install it, sign up with this email, and you&rsquo;re set.";
+
+  const getTheApp = card(`
       ${eyebrow("Get the app")}
-      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:16px;">Install Sequins on your iPhone</div>
+      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:16px;">Install Sequins</div>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        ${stepRow(1, `Get Apple&rsquo;s free ${link(SEQUINS_BETA.testflightAppUrl, "TestFlight app")} if you don&rsquo;t have it.`)}
-        ${stepRow(2, "Open this email on your iPhone and tap the button below, then Accept and Install.")}
-        ${stepRow(3, "Open Sequins, sign up, and pick your role: Fan, Talent or Host.")}
+        ${stepRow(1, `Tap the button below to get Sequins on ${storeName}.`)}
+        ${stepRow(2, "Open Sequins, sign up with this email, and pick your role: Fan, Talent or Host.")}
+        ${stepRow(3, "Find a show this week, follow your favorite performers, and tip from your seat.")}
       </table>
-      <div style="padding-top:8px;">${button(SEQUINS_BETA.testflightUrl, "Get the Sequins beta")}</div>
-      <p style="margin:12px 0 0 0;text-align:center;font-family:${FONT};font-size:12px;color:${C.muted};">${SEQUINS_BETA.testflightUrl}</p>`);
+      <div style="padding-top:8px;">${button(storeUrl, `Get Sequins on ${storeName}`)}</div>
+      <p style="margin:12px 0 0 0;text-align:center;font-family:${FONT};font-size:13px;color:${C.muted};">
+        On the other kind of phone? ${link(isAndroid ? SEQUINS_BETA.appStoreUrl : SEQUINS_BETA.playStoreUrl, isAndroid ? "App Store" : "Google Play")}
+      </p>`);
 
   const beforeYouStart = card(`
-      ${eyebrow("Before you start")}
-      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:14px;">Where things stand</div>
+      ${eyebrow("Your founding spot")}
+      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:14px;">Claim it by ${SEQUINS_BETA.foundingDeadline}</div>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        ${bullet("<strong style=\"color:#fff;\">Sequins is with Apple and Google for review.</strong> As soon as they approve it, it&rsquo;s free for everyone in the US and Canada, and we&rsquo;ll email you the store link.")}
-        ${bullet("<strong style=\"color:#fff;\">Payments are live, not test mode.</strong> Buying tickets, tipping and payouts open up in the App Store and Google Play version. Until then, please don&rsquo;t enter a card or bank details in the beta app.")}
-        ${bullet("<strong style=\"color:#fff;\">What to do now:</strong> set up your profile, follow performers, post your shows and look around. Your account carries over to the store version.")}
-        ${bullet("<strong style=\"color:#fff;\">Performers and hosts:</strong> add a profile with a real photo, or post a real upcoming show, by November 15 and you&rsquo;re a founding member.")}
-        ${bullet("Found something broken? Tell us through the " + link(SEQUINS_BETA.feedbackFormUrl, "feedback form") + ". It takes about 2 minutes.")}
-      </table>
-      <div style="padding-top:10px;">${button(GUIDE, "Open the guide")}</div>
-      <p style="margin:12px 0 0 0;text-align:center;font-family:${FONT};font-size:13px;color:${C.muted};">What to try as a Fan, Talent or Host.</p>`);
+        ${bullet(`<strong style="color:#fff;">Performers:</strong> make your profile with a real photo by ${SEQUINS_BETA.foundingDeadline} and you&rsquo;re featured at the top of the app through December 31, free.`)}
+        ${bullet(`<strong style="color:#fff;">Hosts:</strong> post a real upcoming show by ${SEQUINS_BETA.foundingDeadline} and get the host plan free for a full year. Then go to Profile &rarr; Payout Setup (about 5 minutes) so tickets can go on sale.`)}
+        ${bullet("<strong style=\"color:#fff;\">Real money:</strong> tickets, tips and payouts are live. Hosts keep 100% of the ticket price, and performers keep 100% of every tip.")}
+        ${bullet("Founding spots are first 25 only.")}
+        ${bullet("Found something broken? Tell us through the " + link(SEQUINS_BETA.feedbackFormUrl, "feedback form") + ", or just reply to this email.")}
+      </table>`);
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -146,7 +133,7 @@ export function betaWelcomeEmail(name: string, device: BetaDevice | string = "iO
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
-<title>You're in the Sequins beta</title>
+<title>You're in. Sequins is live</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   body{margin:0;padding:0;width:100%!important;background-color:${C.bg};}
@@ -175,7 +162,7 @@ ${preheader}
   <!-- badge -->
   <tr><td align="center" style="padding:22px 0 0 0;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #0E4B46;background-color:#0B2422;border-radius:999px;">
-      <tr><td style="padding:7px 16px;font-family:${FONT};font-size:13px;font-weight:600;color:${C.teal};">✦ &nbsp;Early access confirmed</td></tr>
+      <tr><td style="padding:7px 16px;font-family:${FONT};font-size:13px;font-weight:600;color:${C.teal};">✦ &nbsp;Sequins is live</td></tr>
     </table>
   </td></tr>
 
@@ -210,11 +197,11 @@ ${preheader}
       ${eyebrow("Share away")}
       <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:10px;">Get your friends in on this</div>
       <p style="margin:0 0 22px 0;font-family:${FONT};font-size:15px;line-height:24px;color:${C.body};">
-        Post about it, share screenshots, tag ${SEQUINS_BETA.instagram}. The scene only shows up in the app if the scene is in the app. Know a queen who needs bookings, a bar that runs a weekly, or a friend who always asks what&rsquo;s on tonight? This code gets them into the beta. One ask: send bugs to us through the form instead of posting them, so we can fix them fast.
+        Post about it, share screenshots, tag ${SEQUINS_BETA.instagram}. The scene only shows up in the app if the scene is in the app. Know a queen who needs bookings, a bar that runs a weekly, or a friend who always asks what&rsquo;s on tonight? This code takes them straight to the app. One ask: send bugs to us through the form instead of posting them, so we can fix them fast.
       </p>
       <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0">
         <tr><td align="center" style="background-color:#FFFFFF;border-radius:14px;padding:12px;">
-          <img src="${SITE}/email/sequins-qr.png" width="176" height="176" alt="QR code: join the Sequins beta" style="display:block;width:176px;height:176px;">
+          <img src="${SITE}/email/sequins-qr.png" width="176" height="176" alt="QR code: get Sequins" style="display:block;width:176px;height:176px;">
         </td></tr>
       </table>
       <div style="padding-top:22px;">${button(PAGE, "Or share the link")}</div>
@@ -248,9 +235,9 @@ ${preheader}
 
   <!-- beta honesty -->
   <tr><td class="pad" style="padding:20px 40px 0 40px;">
-    ${eyebrow("Why join early")}
+    ${eyebrow("Why join now")}
     <p style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;color:${C.body};">
-      You get set up before everyone else shows up, and a lot of what we build next will come straight from what early members tell us. If something feels off, tell us &mdash; that&rsquo;s the whole point.
+      You get set up while the scene is still moving in, and a lot of what we build next will come straight from what founding members tell us. If something feels off, tell us &mdash; that&rsquo;s the whole point.
     </p>
   </td></tr>
 
@@ -267,9 +254,9 @@ ${preheader}
   <tr><td align="center" class="pad" style="padding:44px 40px 0 40px;">
     <p style="margin:0;font-family:${FONT};font-size:12px;line-height:20px;color:${C.muted};">
       A <a href="${SITE}" style="color:${C.muted};text-decoration:underline;">Bradley Project</a> production &mdash; PDX ✦<br>
-      You&rsquo;re getting this because you joined the Sequins beta at thebradleyproject.com.<br>
+      You&rsquo;re getting this because you signed up for Sequins at thebradleyproject.com.<br>
       Not you, or want out? Reply &ldquo;remove&rdquo; and we&rsquo;ll take you off.<br>
-      <a href="${TERMS}" style="color:${C.muted};">Beta Tester Terms</a> &nbsp;&middot;&nbsp; <a href="${SITE}/privacy" style="color:${C.muted};">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:${C.muted};">Terms</a>
+      <a href="${SITE}/privacy" style="color:${C.muted};">Privacy</a> &nbsp;&middot;&nbsp; <a href="${SITE}/terms" style="color:${C.muted};">Terms</a>
     </p>
   </td></tr>
 
@@ -282,28 +269,23 @@ ${preheader}
   const fn = firstName(name);
   const text = `${fn ? `You're in, ${fn}.` : "You're in."}
 
-${isAndroid
-    ? `Thanks for joining Sequins early. The finished app is in Google Play and App Store review right now. Until it's approved, Google only lets in testers we add by hand, so we're adding your Google account now. Within a day you'll get a second email with the install link. Open it on your phone while signed in to the same Google account, tap "Accept invite," then install from the Play Store.`
-    : `Thanks for joining Sequins early. The finished app is in App Store review, and you can get in today through TestFlight.
+Thanks for joining Sequins. We're live on the App Store and Google Play, free in the US and Canada.
 
-GET THE APP (iPhone)
-1. Get Apple's free TestFlight app: ${SEQUINS_BETA.testflightAppUrl}
-2. Open this link on your iPhone, then tap Accept and Install: ${SEQUINS_BETA.testflightUrl}
-3. Open Sequins, sign up, and pick your role: Fan, Talent or Host.`}
+GET THE APP
+- iPhone: ${SEQUINS_BETA.appStoreUrl}
+- Android: ${SEQUINS_BETA.playStoreUrl}
+Sign up with this email and pick your role: Fan, Talent or Host.
 
-WHERE THINGS STAND
-- Sequins is with Apple and Google for review. Once approved, it's free for everyone in the US and Canada, and we'll email you the store link.
-- Payments are live, not test mode. Tickets, tips and payouts open up in the App Store and Google Play version. Until then, please don't enter a card or bank details in the beta app.
-- What to do now: set up your profile, follow performers, post your shows and look around. Your account carries over.
-- Performers and hosts: add a profile with a real photo, or post a real upcoming show, by November 15 and you're a founding member.
+YOUR FOUNDING SPOT (by ${SEQUINS_BETA.foundingDeadline}, first 25)
+- Performers: make your profile with a real photo and you're featured at the top of the app through December 31, free.
+- Hosts: post a real upcoming show and get the host plan free for a full year. Then go to Profile > Payout Setup so tickets can go on sale.
+- Tickets, tips and payouts are live. Hosts keep 100% of the ticket price; performers keep 100% of every tip.
 - Found something broken? Feedback form: ${SEQUINS_BETA.feedbackFormUrl}
-- Guide (what to try): ${GUIDE}
 
 ONE QUICK FAVOR: How did you hear about us? Just hit reply and tell us. One line is plenty.
 
 SHARE AWAY
 Post about it, share screenshots, tag ${SEQUINS_BETA.instagram}. Send friends here: ${PAGE}
-One ask: send bugs to us through the form instead of posting them.
 
 Thank you for joining,
 Bradley
@@ -311,7 +293,7 @@ Founder, Sequins
 
 A Bradley Project production — PDX
 Want out? Reply "remove".
-Beta Tester Terms: ${TERMS}  ·  Privacy: ${SITE}/privacy  ·  Terms: ${SITE}/terms
+Privacy: ${SITE}/privacy  ·  Terms: ${SITE}/terms
 `;
 
   return { subject, html, text };

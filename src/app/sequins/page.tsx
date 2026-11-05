@@ -146,16 +146,22 @@ const ROADMAP: { title: string; when: string; state: "done" | "now" | "next"; te
     text: "Live payments are on. A real ticket sold, got checked in at the door, paid out to the host and refunded cleanly.",
   },
   {
-    title: "App Store & Google Play review",
-    when: "Now",
-    state: "now",
-    text: "Submitted to Apple and Google on October 23. We're waiting on their approval.",
+    title: "App Store & Google Play approval",
+    when: "November 4",
+    state: "done",
+    text: "Apple and Google both approved Sequins.",
   },
   {
     title: "Public launch",
-    when: "As soon as we're approved",
+    when: "Live now",
+    state: "now",
+    text: "Free to download in the US and Canada. Shows in Portland, Seattle and San Francisco to start, with more cities as the scene joins.",
+  },
+  {
+    title: "Founding members",
+    when: "Through November 15",
     state: "next",
-    text: "Free to download in the US and Canada, starting in Portland and growing from there.",
+    text: "Performers who make a profile and hosts who post a real show by November 15 get founding perks.",
   },
 ];
 
@@ -177,7 +183,7 @@ export default function SequinsPage() {
         {/* Badge */}
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00B3A4]/30 bg-[#00B3A4]/10 px-4 py-1.5 text-[#00B3A4] text-sm font-medium">
           <span>✦</span>
-          <span>In App Store review · Launching soon</span>
+          <span>Now live on the App Store &amp; Google Play</span>
         </div>
 
         {/* Headline */}
@@ -197,16 +203,22 @@ export default function SequinsPage() {
         {/* CTAs */}
         <div className="mt-10 flex flex-wrap gap-4 justify-center">
           <a
-            href="#join"
+            href={SEQUINS_BETA.appStoreUrl}
             className="px-6 py-3 rounded-full bg-[#00B3A4] text-black font-semibold hover:opacity-90 transition"
           >
-            Join the beta →
+            Download on the App Store
           </a>
           <a
-            href={SEQUINS_BETA.guidePath}
+            href={SEQUINS_BETA.playStoreUrl}
+            className="px-6 py-3 rounded-full bg-[#00B3A4] text-black font-semibold hover:opacity-90 transition"
+          >
+            Get it on Google Play
+          </a>
+          <a
+            href="#join"
             className="px-6 py-3 rounded-full border border-white/20 text-white hover:bg-white/5 transition"
           >
-            Tester guide
+            Claim your founding profile
           </a>
           <a
             href="https://github.com/Bradleydion/drag-boutique"
@@ -297,12 +309,12 @@ export default function SequinsPage() {
           Where we are
         </p>
         <h2 className="text-center text-3xl sm:text-4xl font-bold mb-4 leading-tight">
-          Almost live.
+          We&apos;re live.
           <br />
-          <span className="text-white/50 font-normal">Here&apos;s the road to launch.</span>
+          <span className="text-white/50 font-normal">Here&apos;s how we got here.</span>
         </h2>
         <p className="text-center text-white/50 text-base leading-relaxed max-w-xl mx-auto mb-12">
-          Sequins is built in the open, with the people who&apos;ll use it. The app is finished and waiting on Apple and Google. Once they approve it, it&apos;s free for everyone.
+          Sequins is built in the open, with the people who use it. It&apos;s free to download today on iPhone and Android.
         </p>
 
         <ol className="relative border-l border-white/10 ml-3 sm:ml-6 space-y-8">
@@ -395,21 +407,25 @@ export default function SequinsPage() {
         </div>
 
         <p className="text-[#00B3A4] text-sm font-semibold uppercase tracking-widest mb-4">
-          Founding spots open until Nov 15
+          Founding spots open until Nov 15 · first 25
         </p>
         <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-          Be first through the door.
+          Claim your founding profile.
         </h2>
         <p className="text-white/50 text-lg mb-10 max-w-md mx-auto">
-          Sign up now and you&apos;re in before we open to everyone. Performers and hosts who join by November 15 become founding members. On iPhone you&apos;ll get the app right away; on Android we&apos;ll add you within a day.
+          Performers who make a profile by November 15 are featured at the top of the app through December 31. Hosts who post a real show by November 15 get the host plan free for a year. Leave your details and we&apos;ll make sure your perk lands.
         </p>
 
         <BetaSignupForm />
 
         <p className="mt-8 text-white/40 text-sm">
-          Already testing?{" "}
-          <a href={SEQUINS_BETA.guidePath} className="underline underline-offset-2 hover:text-white/70">
-            Tester guide
+          Just want the app?{" "}
+          <a href={SEQUINS_BETA.appStoreUrl} className="underline underline-offset-2 hover:text-white/70">
+            App Store
+          </a>{" "}
+          ·{" "}
+          <a href={SEQUINS_BETA.playStoreUrl} className="underline underline-offset-2 hover:text-white/70">
+            Google Play
           </a>{" "}
           ·{" "}
           <a href={SEQUINS_BETA.feedbackFormUrl} className="underline underline-offset-2 hover:text-white/70">
