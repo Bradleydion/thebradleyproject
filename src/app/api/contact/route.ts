@@ -1,5 +1,6 @@
 // src/app/api/contact/route.ts
 import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml } from "@/emails/betaWelcome";
 
 const TO_EMAIL = "bradleydion@thebradleyproject.com";
 
@@ -7,6 +8,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { name, email, reason, message, social } = body;
+    const esc = (v: unknown) => escapeHtml(String(v ?? ""));
 
     if (!name || !email || !message) {
       return NextResponse.json({ error: "Missing required fields." }, { status: 400 });
@@ -43,12 +45,12 @@ export async function POST(req: NextRequest) {
         <div style="font-family: sans-serif; max-width: 600px; color: #1a1a2e;">
           <h2 style="color: #00C4B4; margin-bottom: 4px;">New message from The Bradley Project site</h2>
           <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-          <p><strong>Reason:</strong> ${reason || "General inquiry"}</p>
-          ${social ? `<p><strong>Social:</strong> ${social}</p>` : ""}
+          <p><strong>Name:</strong> ${esc(name)}</p>
+          <p><strong>Email:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>
+          <p><strong>Reason:</strong> ${esc(reason || "General inquiry")}</p>
+          ${social ? `<p><strong>Social:</strong> ${esc(social)}</p>` : ""}
           <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
-          <p style="white-space: pre-wrap;">${message}</p>
+          <p style="white-space: pre-wrap;">${esc(message)}</p>
         </div>
       `,
     });

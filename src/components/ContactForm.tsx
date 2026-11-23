@@ -5,13 +5,11 @@ import { useState } from "react";
 type Status = "idle" | "sending" | "success" | "error";
 
 const REASONS = [
-  "General Inquiry",
-  "Collaboration",
-  "Sequins App",
-  "Hire Me",
+  "Sequins help",
+  "Sequins partnership (venue, host, performer)",
+  "Books & readers",
   "Press / Media",
-  "Book / Poetry",
-  "Other",
+  "Something else",
 ];
 
 const inputClass =
@@ -147,7 +145,7 @@ export default function ContactForm() {
           id="message"
           rows={6}
           className={`${inputClass} resize-y`}
-          placeholder="Tell me about your project, idea, or what you're working on…"
+          placeholder="What's on your mind?"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           required

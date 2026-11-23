@@ -33,15 +33,15 @@ function Success({ firstName, device, role }: { firstName: string; device: Devic
   const storeName = device === "iOS" ? "App Store" : "Google Play";
   const perk =
     role === "Talent"
-      ? `Make your performer profile with a real photo by ${SEQUINS_BETA.foundingDeadline} and you're featured at the top of the app through December 31.`
+      ? "Make your performer profile with a real photo so hosts and fans can find you."
       : role === "Host"
-      ? `Post a real upcoming show by ${SEQUINS_BETA.foundingDeadline} and you get the host plan free for a full year.`
+      ? "Post your next show, then go to Profile → Payout Setup so tickets can go on sale."
       : "Find a show this week, follow the queens you love and tip them right from your seat.";
   return (
     <div className="rounded-2xl border border-[#00B3A4]/30 bg-[#00B3A4]/5 p-8 sm:p-10 text-center max-w-md mx-auto">
       <div className="text-4xl mb-4">✦</div>
       <h3 className="text-white font-bold text-2xl mb-2">
-        You&apos;re in{firstName ? `, ${firstName}` : ""}!
+        You&apos;re on the list{firstName ? `, ${firstName}` : ""}!
       </h3>
       <p className="text-white/50 text-sm leading-relaxed mb-6">
         Sequins is live. Get it free on {storeName}.
@@ -246,7 +246,7 @@ export default function BetaSignupForm() {
           <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#00B3A4] underline underline-offset-2">
             Privacy Policy
           </a>
-          , and to emails from Sequins about my founding spot.
+          , and to emails from Sequins about the app.
         </span>
       </label>
 
@@ -266,7 +266,7 @@ export default function BetaSignupForm() {
         disabled={status === "sending"}
         className="mt-2 w-full py-3.5 rounded-full bg-[#00B3A4] text-black font-bold text-sm hover:opacity-90 transition disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        {status === "sending" ? "Claiming your spot…" : "Claim my founding profile →"}
+        {status === "sending" ? "Signing you up…" : "Keep me posted →"}
       </button>
     </form>
   );

@@ -1,5 +1,5 @@
 // src/emails/betaWelcome.ts
-// Welcome email sent right after someone claims a founding spot on /sequins.
+// Welcome email sent right after someone signs up on /sequins.
 // Links straight to the App Store or Google Play based on the phone they picked.
 // Styled to match /sequins: near-black base, teal accent, Inter, ✦ motif.
 // Email clients ignore most CSS, so everything is inline + table-based.
@@ -98,7 +98,7 @@ export function betaWelcomeEmail(name: string, device: BetaDevice | string = "iO
 
   const subject = "You're in ✦ Sequins is live. Here's your link";
 
-  const preheader = `Sequins is free on ${storeName}. Claim your founding spot by ${SEQUINS_BETA.foundingDeadline}.`;
+  const preheader = `Sequins is free on ${storeName}. Here's your link and how to get set up.`;
 
   const intro = "Thanks for joining Sequins. We&rsquo;re live on the App Store and Google Play, free in the US and Canada. Install it, sign up with this email, and you&rsquo;re set.";
 
@@ -116,13 +116,12 @@ export function betaWelcomeEmail(name: string, device: BetaDevice | string = "iO
       </p>`);
 
   const beforeYouStart = card(`
-      ${eyebrow("Your founding spot")}
-      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:14px;">Claim it by ${SEQUINS_BETA.foundingDeadline}</div>
+      ${eyebrow("Getting set up")}
+      <div style="font-family:${FONT};font-size:20px;line-height:27px;font-weight:700;color:${C.ink};padding-bottom:14px;">A few things to know</div>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        ${bullet(`<strong style="color:#fff;">Performers:</strong> make your profile with a real photo by ${SEQUINS_BETA.foundingDeadline} and you&rsquo;re featured at the top of the app through December 31, free.`)}
-        ${bullet(`<strong style="color:#fff;">Hosts:</strong> post a real upcoming show by ${SEQUINS_BETA.foundingDeadline} and get the host plan free for a full year. Then go to Profile &rarr; Payout Setup (about 5 minutes) so tickets can go on sale.`)}
+        ${bullet(`<strong style="color:#fff;">Performers:</strong> make your profile with a real photo so hosts and fans can find you and book you.`)}
+        ${bullet(`<strong style="color:#fff;">Hosts:</strong> post your next show, then go to Profile &rarr; Payout Setup (about 5 minutes) so tickets can go on sale.`)}
         ${bullet("<strong style=\"color:#fff;\">Real money:</strong> tickets, tips and payouts are live. Hosts keep 100% of the ticket price, and performers keep 100% of every tip.")}
-        ${bullet("Founding spots are first 25 only.")}
         ${bullet("Found something broken? Tell us through the " + link(SEQUINS_BETA.feedbackFormUrl, "feedback form") + ", or just reply to this email.")}
       </table>`);
 
@@ -237,7 +236,7 @@ ${preheader}
   <tr><td class="pad" style="padding:20px 40px 0 40px;">
     ${eyebrow("Why join now")}
     <p style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;color:${C.body};">
-      You get set up while the scene is still moving in, and a lot of what we build next will come straight from what founding members tell us. If something feels off, tell us &mdash; that&rsquo;s the whole point.
+      You get set up while the scene is still moving in, and a lot of what we build next will come straight from what people like you tell us. If something feels off, tell us &mdash; that&rsquo;s the whole point.
     </p>
   </td></tr>
 
@@ -276,9 +275,9 @@ GET THE APP
 - Android: ${SEQUINS_BETA.playStoreUrl}
 Sign up with this email and pick your role: Fan, Talent or Host.
 
-YOUR FOUNDING SPOT (by ${SEQUINS_BETA.foundingDeadline}, first 25)
-- Performers: make your profile with a real photo and you're featured at the top of the app through December 31, free.
-- Hosts: post a real upcoming show and get the host plan free for a full year. Then go to Profile > Payout Setup so tickets can go on sale.
+GETTING SET UP
+- Performers: make your profile with a real photo so hosts and fans can find you and book you.
+- Hosts: post your next show, then go to Profile > Payout Setup so tickets can go on sale.
 - Tickets, tips and payouts are live. Hosts keep 100% of the ticket price; performers keep 100% of every tip.
 - Found something broken? Feedback form: ${SEQUINS_BETA.feedbackFormUrl}
 

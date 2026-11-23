@@ -6,12 +6,6 @@ import type { Metadata } from "next";
 import BetaSignupForm from "@/components/BetaSignupForm";
 import { SEQUINS_BETA } from "@/data/sequinsBeta";
 
-// Re-render hourly so date-based bits (like the Pride Plaza callout) drop off on their own.
-export const revalidate = 3600;
-
-// Saturday Oct 3, 2026, noon–4 PM Pacific. Hidden once it's over.
-const PRIDE_PLAZA_ENDS = new Date("2026-10-03T16:00:00-07:00");
-
 export const metadata: Metadata = {
   title: "Sequins — The Home of Drag Performance",
   description:
@@ -152,16 +146,22 @@ const ROADMAP: { title: string; when: string; state: "done" | "now" | "next"; te
     text: "Apple and Google both approved Sequins.",
   },
   {
+    title: "Founding members",
+    when: "Closed November 15",
+    state: "done",
+    text: "Our first performers and hosts signed on early and helped shape the app. Thank you.",
+  },
+  {
     title: "Public launch",
     when: "Live now",
     state: "now",
-    text: "Free to download in the US and Canada. Shows in Portland, Seattle and San Francisco to start, with more cities as the scene joins.",
+    text: "Free to download in the US and Canada. Shows in Portland, Seattle and San Francisco to start.",
   },
   {
-    title: "Founding members",
-    when: "Through November 15",
+    title: "More cities",
+    when: "Next",
     state: "next",
-    text: "Performers who make a profile and hosts who post a real show by November 15 get founding perks.",
+    text: "New cities open as performers and hosts join. Want Sequins where you live? Tell us below.",
   },
 ];
 
@@ -218,15 +218,7 @@ export default function SequinsPage() {
             href="#join"
             className="px-6 py-3 rounded-full border border-white/20 text-white hover:bg-white/5 transition"
           >
-            Claim your founding profile
-          </a>
-          <a
-            href="https://github.com/Bradleydion/drag-boutique"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-6 py-3 rounded-full border border-white/20 text-white hover:bg-white/5 transition"
-          >
-            View on GitHub
+            Get Sequins updates
           </a>
         </div>
 
@@ -344,16 +336,6 @@ export default function SequinsPage() {
           ))}
         </ol>
 
-        {new Date() < PRIDE_PLAZA_ENDS && (
-          <div className="mt-14 rounded-2xl border border-[#00B3A4]/30 bg-[#00B3A4]/5 p-6 text-center">
-            <p className="text-[#00B3A4] text-xs font-semibold uppercase tracking-widest mb-2">Come say hi · Portland</p>
-            <p className="text-white font-semibold text-lg">Pride Plaza Grand Reopening</p>
-            <p className="text-white/55 text-sm mt-1">
-              Saturday, October 3 · noon–4 PM · SW 12th &amp; Harvey Milk
-            </p>
-            <p className="text-white/45 text-sm mt-3">See the app in person and join the beta on the spot.</p>
-          </div>
-        )}
       </section>
 
       {/* ── Divider ───────────────────────────────────────────────────── */}
@@ -362,18 +344,13 @@ export default function SequinsPage() {
       {/* ── Stats ─────────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-4xl px-6 py-24">
         <p className="text-center text-white/40 text-sm uppercase tracking-widest mb-10">
-          What&apos;s already built
+          The short version
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          <Stat value="3" label="User roles" />
-          <Stat value="In-app" label="Ticketing" />
-          <Stat value="QR" label="Door check-in" />
-          <Stat value="Real-time" label="Notifications" />
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4 max-w-2xl mx-auto">
-          <Stat value="Supabase" label="Backend" />
-          <Stat value="Expo" label="iOS + Android" />
-          <Stat value="✦" label="Marketplace" />
+          <Stat value="Free" label="To download" />
+          <Stat value="100%" label="Of tips to performers" />
+          <Stat value="QR" label="Tickets & door check-in" />
+          <Stat value="iOS + Android" label="US & Canada" />
         </div>
       </section>
 
@@ -396,7 +373,7 @@ export default function SequinsPage() {
         </p>
       </section>
 
-      {/* ── Beta Signup CTA ───────────────────────────────────────────── */}
+      {/* ── Sign-up CTA ────────────────────────────────────────────────── */}
       <section id="join" className="relative overflow-hidden py-28 px-6 text-center scroll-mt-16">
         {/* Ambient glow */}
         <div
@@ -407,13 +384,13 @@ export default function SequinsPage() {
         </div>
 
         <p className="text-[#00B3A4] text-sm font-semibold uppercase tracking-widest mb-4">
-          Founding spots open until Nov 15 · first 25
+          Stay in the loop
         </p>
         <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-          Claim your founding profile.
+          Get Sequins news.
         </h2>
         <p className="text-white/50 text-lg mb-10 max-w-md mx-auto">
-          Performers who make a profile by November 15 are featured at the top of the app through December 31. Hosts who post a real show by November 15 get the host plan free for a year. Leave your details and we&apos;ll make sure your perk lands.
+          Founding spots closed November 15. Thank you to everyone who joined early! Leave your details to hear about new cities and features. Performers and hosts, we&apos;ll help you get set up.
         </p>
 
         <BetaSignupForm />
@@ -430,6 +407,10 @@ export default function SequinsPage() {
           ·{" "}
           <a href={SEQUINS_BETA.feedbackFormUrl} className="underline underline-offset-2 hover:text-white/70">
             Send feedback
+          </a>{" "}
+          ·{" "}
+          <a href={SEQUINS_BETA.guidePath} className="underline underline-offset-2 hover:text-white/70">
+            Getting started guide
           </a>
         </p>
 

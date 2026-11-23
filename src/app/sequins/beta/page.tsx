@@ -1,16 +1,16 @@
 // src/app/sequins/beta/page.tsx
-// Sequins beta tester guide: how to get the app, test info, what to try,
-// where to send feedback, and the Beta Tester Terms (#terms).
-// Linked from the sign-up form, the welcome email, and the Sequins page.
+// Sequins getting-started guide (formerly the beta tester guide, kept at this
+// URL so old links still work): getting the app, what to try as a Fan, Talent
+// or Host, where to send feedback, and the fine print (#terms).
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SEQUINS_BETA } from "@/data/sequinsBeta";
 
 export const metadata: Metadata = {
-  title: "Sequins Beta — Tester Guide",
+  title: "Getting Started with Sequins",
   description:
-    "Everything you need to get into Sequins early: getting the app, what to try as a Fan, Talent or Host, and the Beta Tester Terms.",
+    "Get Sequins free on iPhone and Android, then get set up as a Fan, Talent or Host.",
 };
 
 const TEAL = "#00B3A4";
@@ -48,7 +48,7 @@ const A = ({ href, children }: { href: string; children: React.ReactNode }) => (
   </a>
 );
 
-export default function SequinsBetaGuidePage() {
+export default function SequinsGuidePage() {
   return (
     <div className="bg-[#0A0B0E] text-white">
       <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
@@ -56,16 +56,15 @@ export default function SequinsBetaGuidePage() {
         <div className="text-center mb-12">
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#00B3A4]/30 bg-[#00B3A4]/10 px-4 py-1.5 text-[#00B3A4] text-sm font-medium">
             <span>✦</span>
-            <span>Beta tester guide</span>
+            <span>Getting started</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-            Help us break Sequins
+            Welcome to Sequins.
             <br />
-            <span className="text-white/50 font-normal">before a stranger does.</span>
+            <span className="text-white/50 font-normal">Here&apos;s how to get set up.</span>
           </h1>
           <p className="mt-5 text-white/55 text-lg leading-relaxed max-w-xl mx-auto">
-            Everything you need to test the beta, in one place. Not signed up yet?{" "}
-            <A href="/sequins#join">Join the beta</A>.
+            Sequins is live and free on iPhone and Android in the US and Canada. Everything you need to get going is on this page.
           </p>
         </div>
 
@@ -73,59 +72,49 @@ export default function SequinsBetaGuidePage() {
           {/* Get the app */}
           <Section eyebrow="Step 1" title="Get the app">
             <p>
-              <strong className="text-white">iPhone:</strong>{" "}get Apple&apos;s free{" "}
-              <A href={SEQUINS_BETA.testflightAppUrl}>TestFlight app</A>, then open our{" "}
-              <A href={SEQUINS_BETA.testflightUrl}>TestFlight invite</A>{" "}on your iPhone and tap Accept and Install.
+              <strong className="text-white">iPhone:</strong>{" "}<A href={SEQUINS_BETA.appStoreUrl}>Download Sequins on the App Store</A>.
             </p>
             <p>
-              <strong className="text-white">Android:</strong>{" "}Google only lets in testers we add by hand. Once you&apos;ve{" "}
-              <A href="/sequins#join">signed up</A>, we add your Google account and email you the install link, usually within a day.
-              It may show up as &ldquo;com.thebradleyproject.sequins (unreviewed)&rdquo;. That&apos;s normal for now.
+              <strong className="text-white">Android:</strong>{" "}<A href={SEQUINS_BETA.playStoreUrl}>Get Sequins on Google Play</A>.
+            </p>
+            <p>
+              Open the app, sign up with your email, and pick your role. You can switch roles anytime in your Profile.
+              If you tested the beta, update to the store version and sign in with the same email. Your account carries over.
             </p>
           </Section>
 
-          {/* Where things stand */}
-          <Section eyebrow="Good to know" title="Sequins is in App Store review">
+          {/* Good to know */}
+          <Section eyebrow="Good to know" title="A few things before you start">
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong className="text-white">The finished app is with Apple and Google now.</strong>{" "}As soon as they approve it, Sequins is free for
-                everyone in the US and Canada, and we&apos;ll email you the store link.
+                <strong className="text-white">Payments are real.</strong>{" "}Tickets, tips, staff pay and payouts all use live payments.
+                Performers keep 100% of every tip.
               </li>
               <li>
-                <strong className="text-white">Payments are live, not test mode.</strong>{" "}Buying tickets, tipping and payouts open up in the App Store
-                and Google Play version. Until then, please don&apos;t enter a card or bank details in the beta app.
+                <strong className="text-white">Starting cities:</strong>{" "}Portland, Seattle and San Francisco, with more on the way.
               </li>
               <li>
-                <strong className="text-white">What to do in the beta now:</strong>{" "}set up your profile, follow performers, post your shows and look around.
-                Your account carries over when the store version comes out.
+                <strong className="text-white">Some shows are listed from venues&apos; public calendars</strong>{" "}until the venue or host claims them.
+                Check with the venue for the latest details. Run one of those shows? Tap &ldquo;Claim this show&rdquo; on the listing.
               </li>
               <li>
-                <strong className="text-white">Some shows are listed from venues&apos; public calendars</strong>{" "}until the venue claims them.
-                Check with the venue for the latest details.
-              </li>
-              <li>
-                <strong className="text-white">Founding members:</strong>{" "}performers who add a profile with a real photo, and hosts who post a real upcoming
-                show, by November 15 get founding-member perks.
+                <strong className="text-white">Founding spots closed November 15.</strong>{" "}Thank you to everyone who joined early.
               </li>
             </ul>
           </Section>
 
           {/* Tracks */}
-          <Section eyebrow="Step 2" title="Pick a track and look around">
-            <p>
-              When you sign up, Sequins asks who you are. Start with the track that fits you, then switch roles in your Profile and try another.
-            </p>
+          <Section eyebrow="Step 2" title="Get set up for your role">
             <div className="grid gap-4">
               <Track
                 emoji="🎟️"
                 name="Fan: finding shows and going to them"
                 color="#00B3A4"
                 steps={[
-                  "Browse Discover: scroll, search, filter by city and date.",
-                  "Open an event. Do the lineup and host info look right?",
+                  "Browse Discover: scroll, search, and filter by city and date.",
                   "Follow the performers you love so their shows show up for you.",
-                  "Reserve a free ticket, then open it in Tickets and check the QR code shows.",
-                  "Save the shows you want to go to. Paid tickets and tips open in the store version.",
+                  "Get a ticket. It lives in your Tickets tab with a QR code for the door.",
+                  "Send a tip to a performer right from their profile.",
                 ]}
               />
               <Track
@@ -133,10 +122,10 @@ export default function SequinsBetaGuidePage() {
                 name="Talent: performers, DJs, MCs and crew"
                 color="#FB923C"
                 steps={[
-                  "Create your performer profile, upload a photo, then edit it.",
-                  "Check your Bookings tab. If a host adds you to a lineup, it shows up here.",
+                  "Create your performer profile with a real photo and a short bio.",
+                  "Go to Profile → Payout Setup (about 5 minutes) so you can get paid for tips and gigs.",
+                  "Check your Bookings tab. When a host adds you to a lineup, it shows up here.",
                   "Post a listing or commission offer in the Marketplace.",
-                  "Payout setup opens with the store version, so you can get paid for tips and gigs.",
                 ]}
               />
               <Track
@@ -144,25 +133,20 @@ export default function SequinsBetaGuidePage() {
                 name="Host: posting and running events"
                 color="#A78BFA"
                 steps={[
-                  "Post your real upcoming shows in Organize: artwork, date and time, ticket price, refund policy.",
+                  "Go to Profile → Payout Setup first, so tickets can go on sale.",
+                  "Post your show in Organize: artwork, date and time, ticket price and refund policy.",
                   "Set up a weekly or monthly show to repeat on its own.",
-                  "Build a lineup: invite talent as Performer, MC or DJ.",
-                  "Try door check-in by scanning a friend's ticket from your phone.",
-                  "Payout setup and ticket sales open with the store version.",
+                  "Build a lineup: invite talent as Performer, MC or DJ, and pay them from the app.",
+                  "Check people in at the door by scanning their ticket QR code.",
                 ]}
               />
             </div>
-            <p>
-              <strong className="text-white">Everyone:</strong>{" "}tap every button, back out halfway through, type strange things into fields,
-              and tell us anything that feels off.
-            </p>
           </Section>
 
           {/* Feedback */}
           <Section eyebrow="Step 3" title="Found something? Tell us">
             <p>
-              Use the <A href={SEQUINS_BETA.feedbackFormUrl}>feedback form</A>: one problem per submission, about 2 minutes each.
-              On iPhone you can also take a screenshot inside Sequins and tap &ldquo;Share Beta Feedback.&rdquo;
+              Use the <A href={SEQUINS_BETA.feedbackFormUrl}>feedback form</A>: one problem or idea per submission, about 2 minutes each.
             </p>
             <p>
               Got a screenshot or screen recording? Email it to{" "}
@@ -181,50 +165,20 @@ export default function SequinsBetaGuidePage() {
           <Section eyebrow="Share away" title="Tell your people 💜">
             <p>
               Post about it, share screenshots, tag {SEQUINS_BETA.instagram}, and send friends to{" "}
-              <A href="/sequins">thebradleyproject.com/sequins</A>. The more performers, hosts and fans who test it, the better it gets.
+              <A href="/sequins">thebradleyproject.com/sequins</A>. The scene only shows up in the app if the scene is in the app.
             </p>
             <p>One ask: send bugs to us through the form instead of posting them, so we can fix them fast.</p>
           </Section>
 
-          {/* Terms */}
-          <Section id="terms" eyebrow="The fine print" title="Beta Tester Terms">
+          {/* Fine print */}
+          <Section id="terms" eyebrow="The fine print" title="Terms and privacy">
             <p>
-              Thanks for helping test Sequins, a pre-release app from The Bradley Project LLC. By installing or using the beta, you agree to the following.
+              Using Sequins means you agree to our <A href="/terms">Terms of Service</A>. Our{" "}
+              <A href="/privacy">Privacy Policy</A>{" "}explains what we collect and why, including crash reports that help us fix problems.
             </p>
-            <ol className="list-decimal pl-5 space-y-3">
-              <li>
-                <strong className="text-white">It&apos;s a beta.</strong>{" "}Sequins isn&apos;t finished. Expect bugs, missing features and changes.
-                Your account, tickets, profile and other data may be reset or deleted before public launch. The beta is provided &ldquo;as is,&rdquo; without warranties of any kind.
-              </li>
-              <li>
-                <strong className="text-white">Payments.</strong>{" "}Sequins uses live payments. Ticket sales, tips and payouts open in the App Store and Google Play
-                versions of the app. Don&apos;t enter card or bank details in a beta build; if a payment ever goes through in one, it&apos;s real and follows our{" "}
-                <A href="/terms">Terms of Service</A>.
-              </li>
-              <li>
-                <strong className="text-white">Listed shows.</strong>{" "}Some shows are listed from venues&apos; public calendars until the venue or host claims them.
-                They aren&apos;t official postings until claimed. Check with the venue or host for real details.
-              </li>
-              <li>
-                <strong className="text-white">Share away.</strong>{" "}You&apos;re welcome to post about Sequins, share screenshots and tell people about the beta.
-                Please send bugs to us through the feedback form rather than posting them publicly, and don&apos;t share anyone else&apos;s personal info from the app.
-              </li>
-              <li>
-                <strong className="text-white">Your feedback.</strong>{" "}Anything you send us (bug reports, ideas, suggestions) we can use to improve Sequins, with no obligation or payment.
-                We&apos;ll only quote you by name, or use your photo, in our posts if you say it&apos;s OK first.
-              </li>
-              <li>
-                <strong className="text-white">Your data and privacy.</strong>{" "}We collect what&apos;s needed to run the beta: your sign-up details, your account info, what you enter in the app, and crash reports.
-                When the app hits an error, it may save a short screen replay to help us fix it, with text and images hidden. Details are in our{" "}
-                <A href="/privacy">Privacy Policy</A>.
-              </li>
-              <li>
-                <strong className="text-white">Leaving the beta.</strong>{" "}You can stop anytime and delete your account in Profile → Delete Account.
-                We can end the beta, or your access to it, at any time.
-              </li>
-            </ol>
             <p>
-              Questions? <A href={`mailto:${SEQUINS_BETA.contactEmail}`}>{SEQUINS_BETA.contactEmail}</A>
+              You can delete your account anytime in Profile → Delete Account. Questions?{" "}
+              <A href={`mailto:${SEQUINS_BETA.contactEmail}`}>{SEQUINS_BETA.contactEmail}</A>
             </p>
           </Section>
         </div>

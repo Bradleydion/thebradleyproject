@@ -8,15 +8,15 @@ export function Footer() {
             The Bradley Project
           </p>
           <p className="text-tbp-muted text-sm max-w-xs leading-relaxed">
-            A queer-led creative company for stories, tools, and community. Based in Portland, OR.
+            Home of the Sequins app and the books of Bradley Dion. Queer-led, based in Portland, OR.
           </p>
         </div>
 
         {/* Nav */}
         <div className="flex flex-col gap-2 text-sm">
           <p className="text-tbp-muted text-xs uppercase tracking-widest mb-1">Explore</p>
-          <a href="/projects" className="text-tbp-muted hover:text-tbp-soft transition-colors">Work</a>
           <a href="/sequins" className="text-tbp-teal hover:opacity-80 transition-colors">Sequins</a>
+          <a href="/books"   className="text-tbp-muted hover:text-tbp-soft transition-colors">Books</a>
           <a href="/about"   className="text-tbp-muted hover:text-tbp-soft transition-colors">About</a>
           <a href="/contact" className="text-tbp-muted hover:text-tbp-soft transition-colors">Contact</a>
         </div>
@@ -24,9 +24,8 @@ export function Footer() {
         {/* Social */}
         <div className="flex flex-col gap-2 text-sm">
           <p className="text-tbp-muted text-xs uppercase tracking-widest mb-1">Connect</p>
-          <a href="https://www.instagram.com/thebradleyproject" target="_blank" rel="noopener noreferrer" className="text-tbp-muted hover:text-tbp-soft transition-colors">Instagram</a>
-          <a href="https://github.com/Bradleydion" target="_blank" rel="noopener noreferrer" className="text-tbp-muted hover:text-tbp-soft transition-colors">GitHub</a>
-          <a href="https://www.youtube.com/@BKBookClub" target="_blank" rel="noopener noreferrer" className="text-tbp-muted hover:text-tbp-soft transition-colors">YouTube</a>
+          <a href="https://www.instagram.com/thebradleyproject" target="_blank" rel="noopener noreferrer" className="text-tbp-muted hover:text-tbp-soft transition-colors">@thebradleyproject</a>
+          <a href="https://www.instagram.com/sequins" target="_blank" rel="noopener noreferrer" className="text-tbp-muted hover:text-tbp-soft transition-colors">@sequins</a>
           <a href="mailto:bradleydion@thebradleyproject.com" className="text-tbp-muted hover:text-tbp-soft transition-colors">Email</a>
         </div>
       </div>
@@ -40,7 +39,7 @@ export function Footer() {
             <span className="text-tbp-border">·</span>
             <a href="/terms" className="hover:text-tbp-soft transition-colors">Terms of Service</a>
           </div>
-          <span className="gradient-text font-semibold">Phase 1: Sequins ✦</span>
+          <span className="gradient-text font-semibold">Made in Portland ✦</span>
         </div>
       </div>
     </footer>

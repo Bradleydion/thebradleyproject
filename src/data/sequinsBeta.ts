@@ -8,7 +8,7 @@ export const SEQUINS_BETA = {
   /** Live store listings (released Nov 4, 2026, US + Canada). */
   appStoreUrl: "https://apps.apple.com/app/id6790875708",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.thebradleyproject.sequins",
-  /** Founding-member deadline shown on the site and in emails. */
+  /** Founding-member deadline (closed). Kept for reference in copy that mentions it. */
   foundingDeadline: "November 15",
   /** Public TestFlight link (group "Beta Cohort 1", open to anyone). */
   testflightUrl: "https://testflight.apple.com/join/vcjB7QNV",
@@ -22,7 +22,7 @@ export const SEQUINS_BETA = {
   guidePath: "/sequins/beta",
   termsPath: "/sequins/beta#terms",
   contactEmail: "bradleydion@thebradleyproject.com",
-  instagram: "@thebradleyproject",
+  instagram: "@sequins",
 };
 
 export const BETA_ROLES = ["Fan", "Talent", "Host", "Just curious"] as const;

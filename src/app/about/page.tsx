@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About — The Bradley Project",
-  description: "The Bradley Project is a queer-led creative company building stories, digital tools, and community infrastructure for artists and performers.",
+  description: "Bradley Dion: writer, founder of The Bradley Project, and builder of the Sequins app. Queer-led, based in Portland, OR.",
 };
 
 export default function AboutPage() {

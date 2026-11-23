@@ -52,18 +52,18 @@ export async function POST(req: NextRequest) {
 
     const action =
       safeRole === "Talent" || safeRole === "Host"
-        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Founding check:</strong> once they sign up in the app with this email, confirm their ${safeRole === "Host" ? "first real show (then add the free Pro year)" : "profile has a real photo (then feature them through 12/31)"}. Deadline ${SEQUINS_BETA.foundingDeadline}, first 25.</p>`
+        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Follow up:</strong> once they sign up in the app with this email, check ${safeRole === "Host" ? "they've posted a show and finished Payout Setup" : "their profile has a real photo"} and help them get set up. (Founding spots closed Nov 15.)</p>`
         : `<p style="color:#888;font-size:13px;">They got the ${device === "iOS" ? "App Store" : "Google Play"} link on screen and in their welcome email. Nothing to do.</p>`;
 
     // 1) Notify Bradley. If this fails, the signup is lost — so it fails the request.
     await transporter.sendMail({
-      from: `"Sequins Founding" <${user}>`,
+      from: `"Sequins Signups" <${user}>`,
       to: TO_EMAIL,
       replyTo: email,
-      subject: `[Sequins Founding] ${safeRole === "Talent" || safeRole === "Host" ? "CHECK PERK: " : ""}${name.slice(0, 80)} (${device}, ${safeRole})`,
+      subject: `[Sequins Signup] ${safeRole === "Talent" || safeRole === "Host" ? "FOLLOW UP: " : ""}${name.slice(0, 80)} (${device}, ${safeRole})`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; color: #1a1a2e;">
-          <h2 style="color: #00B3A4; margin-bottom: 4px;">New Sequins Founding Signup ✦</h2>
+          <h2 style="color: #00B3A4; margin-bottom: 4px;">New Sequins Signup ✦</h2>
           <hr style="border: none; border-top: 1px solid #eee; margin: 16px 0;" />
           <p><strong>Name:</strong> ${n}</p>
           <p><strong>Email:</strong> <a href="mailto:${e}">${e}</a></p>

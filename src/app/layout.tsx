@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "The Bradley Project",
-  description: "A queer-led creative company built to publish stories, develop digital tools, and support artists, writers, performers, and small businesses.",
+  description: "The Bradley Project is home to Sequins, the app for drag shows, and the books of Bradley Dion. Queer-led, based in Portland, OR.",
   verification: {
     google: "AUg8WzDPtaLKY5rkweWHDOOM39yWXb3u3aidzMhhjbs",
   },

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact — The Bradley Project",
-  description: "Get in touch with The Bradley Project — collaborations, Sequins, creative services, or general inquiries.",
+  description: "Get in touch with The Bradley Project about Sequins, books, press, or anything else.",
 };
 
 export default function ContactPage() {
@@ -12,10 +12,10 @@ export default function ContactPage() {
       <div className="mb-12">
         <p className="text-tbp-teal text-xs font-bold uppercase tracking-widest mb-3">Get In Touch</p>
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">
-          Let&apos;s build something.
+          Say hello.
         </h1>
         <p className="text-tbp-muted text-lg max-w-xl">
-          Collaborations, Sequins partnerships, creative services, press inquiries — or just to say hello.
+          Questions about Sequins, venue and performer partnerships, books, press — or just to say hello.
         </p>
       </div>
 
@@ -39,10 +39,8 @@ export default function ContactPage() {
             <h2 className="text-sm font-bold uppercase tracking-widest text-tbp-muted mb-4">Follow Along</h2>
             <ul className="flex flex-col gap-3">
               {[
-                { label: "Instagram", href: "https://www.instagram.com/thebradleyproject" },
-                { label: "GitHub",    href: "https://github.com/Bradleydion" },
-                { label: "YouTube",   href: "https://www.youtube.com/@BKBookClub" },
-                { label: "Facebook",  href: "https://www.facebook.com/search/top?q=the%20bradley%20project%20" },
+                { label: "Instagram · @thebradleyproject", href: "https://www.instagram.com/thebradleyproject" },
+                { label: "Instagram · @sequins",           href: "https://www.instagram.com/sequins" },
               ].map((l) => (
                 <li key={l.label}>
                   <a
@@ -59,26 +57,6 @@ export default function ContactPage() {
             </ul>
           </div>
 
-          {/* Résumé */}
-          <div className="rounded-2xl border border-tbp-border bg-tbp-surface p-6">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-tbp-muted mb-4">Résumé</h2>
-            <div className="flex gap-3">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full bg-tbp-teal text-tbp-bg text-sm font-semibold hover:opacity-90 transition"
-              >
-                Open PDF
-              </a>
-              <a
-                href="/resume"
-                className="px-4 py-2 rounded-full border border-tbp-border text-tbp-muted hover:text-tbp-soft hover:border-tbp-muted transition text-sm"
-              >
-                Preview
-              </a>
-            </div>
-          </div>
         </aside>
 
         {/* Form column */}
