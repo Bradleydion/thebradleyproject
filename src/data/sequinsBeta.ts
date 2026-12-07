@@ -8,8 +8,10 @@ export const SEQUINS_BETA = {
   /** Live store listings (released Nov 4, 2026, US + Canada). */
   appStoreUrl: "https://apps.apple.com/app/id6790875708",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.thebradleyproject.sequins",
-  /** Founding-member deadline (closed). Kept for reference in copy that mentions it. */
-  foundingDeadline: "November 15",
+  /** Founding members: open until this many spots are filled, across all launch cities. */
+  foundingSpots: 15,
+  /** Founding perks (featured performers, free host plan) run through this date. */
+  foundingPerksUntil: "December 31, 2027",
   /** Public TestFlight link (group "Beta Cohort 1", open to anyone). */
   testflightUrl: "https://testflight.apple.com/join/vcjB7QNV",
   /** Apple's free TestFlight app, needed before the link works. */

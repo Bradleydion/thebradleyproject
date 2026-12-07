@@ -98,7 +98,7 @@ export default function SequinsGuidePage() {
                 Check with the venue for the latest details. Run one of those shows? Tap &ldquo;Claim this show&rdquo; on the listing.
               </li>
               <li>
-                <strong className="text-white">Founding spots closed November 15.</strong>{" "}Thank you to everyone who joined early.
+                <strong className="text-white">Founding spots are open until all {SEQUINS_BETA.foundingSpots} are filled.</strong>{" "}Founding performers are featured at the top of the app and founding hosts get our host plan free, both through {SEQUINS_BETA.foundingPerksUntil}.
               </li>
             </ul>
           </Section>

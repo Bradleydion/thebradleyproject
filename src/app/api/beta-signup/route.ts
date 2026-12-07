@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 
     const action =
       safeRole === "Talent" || safeRole === "Host"
-        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Follow up:</strong> once they sign up in the app with this email, check ${safeRole === "Host" ? "they've posted a show and finished Payout Setup" : "their profile has a real photo"} and help them get set up. (Founding spots closed Nov 15.)</p>`
+        ? `<p style="background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:12px;"><strong>Follow up:</strong> once they sign up in the app with this email, check ${safeRole === "Host" ? "they've posted a show and finished Payout Setup" : "their profile has a real photo"} and help them get set up. (Founding spots open until 15 are filled. If they qualify, give the perk: performers featured / hosts free Pro through 12/31/2027.)</p>`
         : `<p style="color:#888;font-size:13px;">They got the ${device === "iOS" ? "App Store" : "Google Play"} link on screen and in their welcome email. Nothing to do.</p>`;
 
     // 1) Notify Bradley. If this fails, the signup is lost — so it fails the request.

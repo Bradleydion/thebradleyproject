@@ -147,9 +147,9 @@ const ROADMAP: { title: string; when: string; state: "done" | "now" | "next"; te
   },
   {
     title: "Founding members",
-    when: "Closed November 15",
-    state: "done",
-    text: "Our first performers and hosts signed on early and helped shape the app. Thank you.",
+    when: `Open until all ${SEQUINS_BETA.foundingSpots} spots are filled`,
+    state: "now",
+    text: `Founding performers are featured at the top of the app, and founding hosts get our host plan free, both through ${SEQUINS_BETA.foundingPerksUntil}. Open to performers and hosts in every launch city.`,
   },
   {
     title: "Public launch",
@@ -384,13 +384,13 @@ export default function SequinsPage() {
         </div>
 
         <p className="text-[#00B3A4] text-sm font-semibold uppercase tracking-widest mb-4">
-          Stay in the loop
+          Founding spots are open
         </p>
         <h2 className="text-4xl sm:text-5xl font-bold mb-4">
-          Get Sequins news.
+          Become a founding member.
         </h2>
         <p className="text-white/50 text-lg mb-10 max-w-md mx-auto">
-          Founding spots closed November 15. Thank you to everyone who joined early! Leave your details to hear about new cities and features. Performers and hosts, we&apos;ll help you get set up.
+          Only {SEQUINS_BETA.foundingSpots} spots across all our launch cities. Founding performers are featured at the top of the app and founding hosts get our host plan free, both through {SEQUINS_BETA.foundingPerksUntil}. Leave your details and we&apos;ll help you get set up. Fans, you&apos;ll hear about new cities and features.
         </p>
 
         <BetaSignupForm />
