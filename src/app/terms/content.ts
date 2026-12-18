@@ -1,7 +1,7 @@
 // Auto-generated from docs/legal in the drag-boutique repo. Keep in sync.
 export const termsMarkdown = `# Sequins Terms of Service
 
-**Last Updated: September 16, 2026**
+**Last Updated: December 17, 2026**
 
 These Terms of Service ("Terms") govern your access to and use of Sequins (the "Service"), a mobile app operated by The Bradley Project LLC ("Sequins," "we," "us," or "our") that connects drag performers, hosts/venues, and fans for event discovery, booking, and ticketing. By creating an account or using Sequins, you agree to these Terms. If you do not agree, do not use the Service.
 
@@ -55,15 +55,29 @@ All payments on Sequins — ticket purchases, marketplace and commission sales, 
 
 ### Service fee
 
-Sequins charges a service fee on **ticket sales** and **marketplace/commission sales** (items or custom work sold through a performer's marketplace listings):
+Sequins charges a service fee on **ticket sales** and **marketplace/commission sales** (items or custom work sold through a performer's marketplace listings). The buyer pays the service fee at checkout, on top of the ticket or item price:
 
-- The fee starts at **7%** of the sale price.
-- The fee scales down the more a host or seller uses Sequins — measured by shows posted (for ticket sales) or items/commissions sold (for marketplace sales) — to a floor of **4%**.
-- The exact volume thresholds for each tier are set by Sequins and may be updated from time to time; current thresholds, your tier, and your progress toward the next tier are shown in your host/seller dashboard in the app.
+- The fee is a percentage of the ticket or item price **plus $0.50**, with a **minimum of $0.99** per ticket or item. Free tickets and free items have no service fee.
+- The percentage starts at **7%** and goes down as a host or seller sells more in a calendar month — measured by paid tickets sold (for ticket sales) or paid items/commissions sold (for marketplace sales) — to a floor of **4%**.
+- The host or seller receives **100% of their ticket or item price**. Sequins pays the card processing fees out of the service fee.
+- The full price, including the service fee, is shown to the buyer before they pay.
+- **The service fee is non-refundable**, except when a host cancels the show (see **Refunds and cancellations** below) or where the law requires otherwise. If a ticket or item is refunded for any other reason, the buyer gets back the ticket or item price; the service fee is not returned.
+- The exact tiers may be updated from time to time; your current tier and your progress toward the next one are shown in your host/seller dashboard in the app.
 
 **Tips are never subject to this fee.** 100% of any tip goes to the performer.
 
-**Event-staff payments are never subject to this fee.** When a host pays event-day staff (e.g., DJs, door staff, photographers, makeup artists) through the app's roster payment feature, 100% of the agreed amount is passed through to that staff member's connected Stripe account. Event-day staff paid this way are independent contractors engaged by the host, not employees or agents of Sequins.
+**Event-staff payments are never subject to this fee.** When a host pays event-day staff (e.g., DJs, door staff, photographers, makeup artists) through Settle Show or the roster's "Pay" button, 100% of the agreed amount goes to that staff member's connected Stripe account. Event-day staff paid this way are independent contractors engaged by the host, not employees or agents of Sequins.
+
+### When hosts get paid for ticket sales (Settle Show)
+
+- Ticket money is **held by Sequins (through Stripe) until the show is over**, so refunds and cancellations before the show are paid from the held money and never have to be taken back from the host.
+- After the show ends, the host can **Settle Show** in the app. Settling pays each booked performer or staff member the pay they agreed to when they accepted the booking (or the amount the host enters, for example for a no-show), and sends the rest of the ticket sales to the host.
+- **If the host doesn't settle, Sequins settles automatically 48 hours after the show ends**, using the agreed pay for everyone on the lineup.
+- If ticket sales don't cover the agreed pay, the host may cover the difference by card when settling, or adjust the amounts. Sequins won't auto-settle a show whose sales don't cover the agreed pay; the host is notified instead.
+- Any balance the host owes Sequins from a cancelled show (see below) is taken from the host's share at settlement.
+- Pay for a performer or staff member who hasn't finished payout setup is held until they do.
+- Sequins takes **no cut** of talent pay.
+- Once paid out, bank transfers follow Stripe's payout schedule (usually about 2 business days).
 
 ### Refunds and cancellations
 
@@ -71,7 +85,12 @@ Sequins facilitates the transaction between the buyer and the seller (host or pe
 
 - When creating a ticketed event or a marketplace/commission listing, a host or performer can set a **refund window** (e.g., "refunds accepted up to 7 days before the event"). Buyers can request a refund through the app up until that window closes.
 - Alternatively, a host or performer can mark a listing **"All Sales Are Final,"** in which case no refunds are offered through the app for that listing, and this is disclosed to the buyer before purchase. If no policy is set, the listing defaults to being refundable any time before the event or before the seller fulfills the order.
-- If an event is cancelled by the host, Sequins will make a full refund request available to affected ticket holders regardless of the listing's stated refund window.
+- **If a host cancels a show** (the whole show, or a single date of a recurring show), every ticket holder for what was cancelled is refunded automatically and in full, **including the Sequins service fee**, regardless of the event's refund window or "All Sales Are Final" setting. Ticket holders are notified in the app.
+- **Hosts who cancel a paid show cover the card processing fees.** Stripe charges processing fees when fans pay and does not return them when a sale is refunded. When a host cancels, the host is charged the processing fees Stripe charged on the refunded sales; Sequins waives its own service fee. The app shows the host the number of tickets, the total refunded to fans, and the estimated processing fees **before** the host confirms the cancellation. The amount charged is the actual fee reported by Stripe, which may differ slightly from the estimate. The ticket price of each refunded sale is also taken back from the host's payouts.
+- **Authorization to collect.** By cancelling a paid show in the app, the host authorizes Sequins to collect the amount owed from that cancellation (the processing fees, and any ticket money that could not be taken back from the host's payouts) by **debiting the host's Stripe balance**. If the balance doesn't cover it, the host also authorizes Sequins to **keep up to the full ticket price from each of the host's future ticket sales** until the amount is paid; ticket buyers' prices are not affected. The host can see any remaining balance on the Payouts screen. Sequins may also invoice amounts that remain unpaid.
+- **Cancelling a free show costs nothing.** No money changes hands; ticket holders are simply notified.
+- A show that people hold tickets to can't be deleted; it has to be cancelled so ticket holders are refunded and notified.
+- A refund returns the ticket or item price to the buyer. Before a show is settled, it comes from the held ticket money; after settlement (or for marketplace sales), that amount is taken back from the host's or seller's payout, and anything that can't be taken back is added to what the host owes. The Sequins service fee is not refunded (see **Service fee** above).
 - Refund requests are reviewed and approved or denied by the host or seller in the app; Sequins does not independently arbitrate refund disputes beyond facilitating the request and the Stripe refund itself. The underlying obligation to deliver the event, item, or commission is between the buyer and the seller.
 - **Booking requests between hosts and performers** are agreements between those users. Sequins does not guarantee that a booked performer will appear, that an event will occur as listed, or the quality or safety of any event. Any dispute about a booking, cancellation, or no-show is between the parties involved.
 
