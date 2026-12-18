@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
           Privacy Policy
         </h1>
-        <p className="text-tbp-muted text-sm">Last Updated: September 16, 2026</p>
+        <p className="text-tbp-muted text-sm">Last Updated: December 17, 2026</p>
       </div>
       <div className="h-px bg-tbp-border mb-12" />
       <LegalDoc markdown={privacyMarkdown} />
